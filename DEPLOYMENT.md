@@ -72,3 +72,11 @@ old copy.
 The [GitHub Pages](.github/workflows/pages.yml) workflow keeps publishing
 https://avizmarlon.github.io/verseorder/. By default it publishes the full site there. When the
 repository variable `PAGES_REDIRECT` is `true`, it publishes only the redirect pages.
+
+## IndexNow
+
+A key file at the site root (`public/<key>.txt`, copied into `out/` on build) lets Bing, Yandex
+and the other IndexNow engines verify the domain. After a deploy, notify them of the live URLs
+with a POST to `https://api.indexnow.org/indexnow`: `host` is `verseorder.watch`, `key` and
+`keyLocation` point at that file, and `urlList` should include `https://verseorder.watch/` and
+`https://verseorder.watch/sitemap.xml`.
